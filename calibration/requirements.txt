@@ -1,0 +1,2 @@
+# Calibration shares the inference environment.
+-r ../requirements.txt

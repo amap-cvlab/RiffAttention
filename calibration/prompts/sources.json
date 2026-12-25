@@ -1,0 +1,33 @@
+{
+  "sources": {
+    "moviegen": {
+      "url": "https://raw.githubusercontent.com/guandeh17/Self-Forcing/33593df3e81fa3ec10239271dd2c100facac6de1/prompts/MovieGenVideoBench_extended.txt",
+      "bytes": 657775,
+      "sha256": "50293c2717c8f2df5773154d4680c74e636ecb08eb4fe13cdce7357d0ab9d121"
+    },
+    "vidprom": {
+      "url": "https://huggingface.co/Efficient-Large-Model/LongLive-1.3B/resolve/cda9138d93872ef109d9a74c270184eb3a5acc6e/prompts/vidprom_filtered_extended_switch.txt",
+      "prefix_bytes": 41669,
+      "sha256": "ac18b40a0f7d86369328d122d40c984252084998e5a0746360d8a76c8c77a78e"
+    }
+  },
+  "groups": {
+    "calibration": {
+      "file": "calibration_10.txt",
+      "parts": [
+        {"source": "moviegen", "lines": [21, 22, 886, 867, 892, 23, 24, 25, 26, 868]}
+      ],
+      "count": 10,
+      "sha256": "e25c310bb1d6329b4bec47cb88d6cb2b9b15a938f467e43f00eb5ea10e7f11d2"
+    },
+    "profiling": {
+      "file": "profiling_100.txt",
+      "parts": [
+        {"source": "moviegen", "first": 1, "last": 20},
+        {"source": "vidprom", "first": 1, "last": 80}
+      ],
+      "count": 100,
+      "sha256": "637f5c2f9bc09284202cb60c2fd961b60042b8ac39b1eeeb9e95ba1d158e93bb"
+    }
+  }
+}

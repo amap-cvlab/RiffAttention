@@ -1,0 +1,12 @@
+RiffAttention — LongLive tile-aligned sparse attention
+Copyright 2026 AMAP CV LAB
+
+AMAP CV LAB licenses its original code, 18 bundled calibration presets
+and their index under the Apache License, Version 2.0. See LICENSE and
+sparse_attn/data/README.md.
+
+For inference and offline calibration, Triton RoPE uses Apache-2.0.
+Both causal_model.py files retain CC BY-NC-SA 4.0.
+
+See THIRD_PARTY_NOTICES.md for third-party credits and terms, including
+those for separately obtained model weights and prompts.

@@ -1,0 +1,216 @@
+{
+  "arrays": {
+    "budgets.npz": {
+      "k90": {
+        "dtype": "<i2",
+        "sha256": "84eed12b77f579f1652bad559ea2c960cebf362076bcf7a01958ccb9d8fe1703",
+        "shape": [
+          5,
+          30,
+          12,
+          37
+        ]
+      }
+    },
+    "derived_lut.npz": {
+      "counts": {
+        "dtype": "<i2",
+        "sha256": "542f757a7cf5511b653ac58fe336982c1f0151a642b1676c5855765e7e5f224b",
+        "shape": [
+          5,
+          30,
+          12,
+          37
+        ]
+      },
+      "k_valid_tokens": {
+        "dtype": "<i4",
+        "sha256": "04e7e2e41fbe556e738505215ed2c9c3b78e112a8dcee26fe103c7c107575752",
+        "shape": [
+          148
+        ]
+      },
+      "lut": {
+        "dtype": "<i2",
+        "sha256": "6ecbcdc02f0f5ab99dc599e6278ab9b2b7540abff963727870d748e28bd07bf3",
+        "shape": [
+          5,
+          30,
+          12,
+          37,
+          148
+        ]
+      },
+      "mask": {
+        "dtype": "|b1",
+        "sha256": "2283639352b7f6a0c13a8b6d1bc876c90bfb140aa8852232571c35192e6faa10",
+        "shape": [
+          5,
+          30,
+          12,
+          37,
+          148
+        ]
+      },
+      "q_valid_tokens": {
+        "dtype": "<i4",
+        "sha256": "ee894dc57ee4d58a25746ba1e6c0284c8a6dab7de638913f464bf72584fca8d5",
+        "shape": [
+          37
+        ]
+      },
+      "target": {
+        "dtype": "<f8",
+        "sha256": "e4319a2d73934f7c5fcec97280687f50b66a4335ae57a4ae90f3920400c8f976",
+        "shape": []
+      }
+    },
+    "parent_lut.npz": {
+      "counts": {
+        "dtype": "<i2",
+        "sha256": "542f757a7cf5511b653ac58fe336982c1f0151a642b1676c5855765e7e5f224b",
+        "shape": [
+          5,
+          30,
+          12,
+          37
+        ]
+      },
+      "k_valid_tokens": {
+        "dtype": "<i4",
+        "sha256": "04e7e2e41fbe556e738505215ed2c9c3b78e112a8dcee26fe103c7c107575752",
+        "shape": [
+          148
+        ]
+      },
+      "lut": {
+        "dtype": "<i2",
+        "sha256": "6ecbcdc02f0f5ab99dc599e6278ab9b2b7540abff963727870d748e28bd07bf3",
+        "shape": [
+          5,
+          30,
+          12,
+          37,
+          148
+        ]
+      },
+      "mask": {
+        "dtype": "|b1",
+        "sha256": "2283639352b7f6a0c13a8b6d1bc876c90bfb140aa8852232571c35192e6faa10",
+        "shape": [
+          5,
+          30,
+          12,
+          37,
+          148
+        ]
+      },
+      "q_valid_tokens": {
+        "dtype": "<i4",
+        "sha256": "ee894dc57ee4d58a25746ba1e6c0284c8a6dab7de638913f464bf72584fca8d5",
+        "shape": [
+          37
+        ]
+      },
+      "target": {
+        "dtype": "<f8",
+        "sha256": "e4319a2d73934f7c5fcec97280687f50b66a4335ae57a4ae90f3920400c8f976",
+        "shape": []
+      }
+    }
+  },
+  "files": {
+    "budgets.npz": "7fe8b2d41178c636db84f684004c7d023836105f00a58a42a5d66648835f03ea",
+    "derived_lut.npz": "ad0ddf87ef937835603f43455158dd93b4d16b07ea64a1ac7f9673754ab0695e",
+    "latent_policy.json": "8383b1f26f60292be557c5552d0029e3c75bebb8850b05b889f5a830c28522e9",
+    "lut_policy.json": "3963e2ed0ac756ea8e3f71e8bb42517216bef5d4544c102d172ba42cef796d5c",
+    "parent_lut.npz": "ad0ddf87ef937835603f43455158dd93b4d16b07ea64a1ac7f9673754ab0695e"
+  },
+  "geometry": {
+    "head_dim": 128,
+    "heads": 12,
+    "key_tiles": 148,
+    "key_tokens": 18720,
+    "layers": 30,
+    "phases": 5,
+    "query_tile_size": 128,
+    "query_tiles": 37,
+    "query_tokens": 4680,
+    "sparse_start_block0": 3,
+    "tail_tokens": 72
+  },
+  "kind": "median100_perquery_inference_results_v1",
+  "name": "lut75_median80_k90_iou70_n100",
+  "parameters": {
+    "calibration_prompt_count": 100,
+    "dynamic_target": 0.9,
+    "head_median_threshold": 0.8,
+    "iou_threshold_percent": 70,
+    "lut_target": 0.75
+  },
+  "provenance": {
+    "budget_source_sha256": "7fe8b2d41178c636db84f684004c7d023836105f00a58a42a5d66648835f03ea",
+    "budgets_manifest_sha256": "df020798788aac8a47c9c59510bdcf8745b4cd4784ab85e9b88b29fe5168b63d",
+    "exporter_sha256": "1b3a2563dbe24d0bdb8cb25803c193f2c61967a3b4d329f2a71e7e8afec58b2a",
+    "input_center_manifest_sha256": "855d83fa9becced126644ead9ed5b6d8158c5e5e1c7ffe0910c747e465527626",
+    "observation_prompt_count": 100,
+    "original_builder_sha256": "b37f8f544457888629a7a0cb7cd5ae46d2c748d10b21a679c6d1b73a8c35a2f8",
+    "parent_lut_sha256": "ad0ddf87ef937835603f43455158dd93b4d16b07ea64a1ac7f9673754ab0695e",
+    "parent_prompt_count": 10,
+    "prepared_manifest_sha256": "7b9143cf17a40a1e03258469cefd1a7ea200727ff161320ece4da32ac2304bd0",
+    "source_manifest_sha256": "6d810a7b562d5101ea00b39a50ad89ba971cfc34fb63afb262fb789e05727e71",
+    "statistics_sha256": "3288dacad8e73154e048fd068fa6b04bd411a25eae4331f2dfd22954af571006"
+  },
+  "schema_version": 1,
+  "scope": "Offline calibration, tile-aligned inference via load_tile_aligned_bundle",
+  "statistics": {
+    "boundary_partial_tile_remains_counted": true,
+    "dense_prefix_virtual_tiles": 14785200,
+    "dense_reference_full_video_virtual_tiles": 379486800,
+    "dynamic_heads_by_phase": [
+      351,
+      353,
+      350,
+      350,
+      344
+    ],
+    "dynamic_tiles_by_phase": [
+      867449,
+      825457,
+      797283,
+      771761,
+      725592
+    ],
+    "fixed_heads_by_phase": [
+      9,
+      7,
+      10,
+      10,
+      16
+    ],
+    "fixed_tiles_by_phase": [
+      598,
+      511,
+      686,
+      674,
+      987
+    ],
+    "full_video_boundary_removed_token_pairs": 0,
+    "full_video_virtual_tiles": 162452126,
+    "iou_heads_by_phase": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mixed_tiles_by_phase": [
+      868047,
+      825968,
+      797969,
+      772435,
+      726579
+    ],
+    "scope": "Virtual QK work proxy, not measured latency; no physical KV compression"
+  }
+}

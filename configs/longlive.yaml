@@ -1,0 +1,31 @@
+# LongLive timing experiment. Paths are relative to this YAML.
+model_root: ../models
+# Frozen LongLive calibration. All full preset names are listed in sparse_attn/data/presets.json.
+asset_preset: tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100
+latent_frames: 120             # 40 generation chunks, yielding 477 decoded RGB frames.
+seed: 0                        # Same seed for each prompt in the timing suite.
+profile: diffusion             # diffusion loop, e2e, or detailed component timing.
+output: ../results/{timestamp}
+
+# One non-empty line per video. Inference downloads the default list on first use.
+prompt_file: ../prompts/MovieGenVideoBench_extended.txt
+prompt_limit: 0                # 0 runs the whole file; N > 0 runs its first N prompts.
+
+# The bundled policy Π_{s,h} is indexed by attention phase s and layer–head pair h.
+# Before chunk t₀ = 4, self-attention is dense. From t₀ onward, template-guided
+# heads reuse LUT indices and content-guided heads select κ_q KV tiles per query tile q.
+denoising_step_list: [1000, 750, 500, 250]  # Four denoising steps; the clean KV update is the fifth phase.
+warp_denoising_step: true
+num_frame_per_block: 3         # Three latent frames per generation chunk t (1-based).
+context_noise: 0               # Clean KV update after the four denoising steps.
+model_kwargs:
+  local_attn_size: 12          # Full KV window: sink + two history chunks + current chunk.
+  timestep_shift: 5.0
+  sink_size: 3                 # One sink chunk, included in the 12 latent frames.
+  token_order: raster
+  kv_cache_impl: staged
+adapter:
+  type: lora
+  rank: 256
+  alpha: 256
+  dropout: 0.0

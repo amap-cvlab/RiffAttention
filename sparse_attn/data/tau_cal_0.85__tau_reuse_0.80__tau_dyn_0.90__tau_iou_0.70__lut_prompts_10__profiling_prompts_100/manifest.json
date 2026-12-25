@@ -1,0 +1,318 @@
+{
+  "arrays": {
+    "budgets.npz": {
+      "k90": {
+        "dtype": "<i2",
+        "sha256": "11bbda000d516c7dc63bd7b03ea49372c65269608cc82cc95b623550d22f6fb6",
+        "shape": [
+          5,
+          30,
+          12,
+          37
+        ]
+      }
+    },
+    "derived_lut.npz": {
+      "counts": {
+        "dtype": "<i2",
+        "sha256": "5bcaa67a6e71855527257bfdc5fc7296f7ff71d295c67b36ef7fd422fbb8a450",
+        "shape": [
+          5,
+          30,
+          12,
+          37
+        ]
+      },
+      "k_valid_tokens": {
+        "dtype": "<i4",
+        "sha256": "04e7e2e41fbe556e738505215ed2c9c3b78e112a8dcee26fe103c7c107575752",
+        "shape": [
+          148
+        ]
+      },
+      "lut": {
+        "dtype": "<i2",
+        "sha256": "1a380091b2f02dce57450fcd532f51be06829d828f462b081ad681fb3778e502",
+        "shape": [
+          5,
+          30,
+          12,
+          37,
+          148
+        ]
+      },
+      "mask": {
+        "dtype": "|b1",
+        "sha256": "55c78580fbd32a611c69a444009ab30a7b1db71260abdd66aeb26aaaea456f39",
+        "shape": [
+          5,
+          30,
+          12,
+          37,
+          148
+        ]
+      },
+      "q_valid_tokens": {
+        "dtype": "<i4",
+        "sha256": "ee894dc57ee4d58a25746ba1e6c0284c8a6dab7de638913f464bf72584fca8d5",
+        "shape": [
+          37
+        ]
+      },
+      "target": {
+        "dtype": "<f8",
+        "sha256": "37249e03321df964601ce1432b5a1b663891908e21bd289fc059a5cf9f0520f7",
+        "shape": []
+      }
+    },
+    "parent_lut.npz": {
+      "counts": {
+        "dtype": "<i2",
+        "sha256": "2edaa46fb54d0479c36f0a3e9744fb39bf5481d323ff7beff03b3e275ab1a1ee",
+        "shape": [
+          5,
+          30,
+          12,
+          37
+        ]
+      },
+      "k_valid_tokens": {
+        "dtype": "<i4",
+        "sha256": "04e7e2e41fbe556e738505215ed2c9c3b78e112a8dcee26fe103c7c107575752",
+        "shape": [
+          148
+        ]
+      },
+      "lut": {
+        "dtype": "<i2",
+        "sha256": "0c1e9563604058abf171126201cb77684d00943408ab66d062470e47b7272f8c",
+        "shape": [
+          5,
+          30,
+          12,
+          37,
+          148
+        ]
+      },
+      "mask": {
+        "dtype": "|b1",
+        "sha256": "6ce8746eda0bce813145482b3b4510e2ea68a7f1fc17f6a8856a6eccb1a33c80",
+        "shape": [
+          5,
+          30,
+          12,
+          37,
+          148
+        ]
+      },
+      "q_valid_tokens": {
+        "dtype": "<i4",
+        "sha256": "ee894dc57ee4d58a25746ba1e6c0284c8a6dab7de638913f464bf72584fca8d5",
+        "shape": [
+          37
+        ]
+      },
+      "target": {
+        "dtype": "<f8",
+        "sha256": "37249e03321df964601ce1432b5a1b663891908e21bd289fc059a5cf9f0520f7",
+        "shape": []
+      }
+    }
+  },
+  "files": {
+    "budgets.npz": "071f45e5a7588811f88fb2d66b5768b57a11d583c297704cc8b05ec98bb20c3c",
+    "derived_lut.npz": "03aea43ddfaf31a1f2a57020fbf2f6971269fadef14fa56c0a3e336cb7d63d45",
+    "latent_policy.json": "b275c3f01dd34727ca1e5e180c3449048716e617ae560ff180581daa45bab5aa",
+    "lut_policy.json": "e5b135d5dc47f5e09d0223754475718b325da20e4e9b10c06113a1f93b596e28",
+    "parent_lut.npz": "abd5f1e349eacad1c2493e4fa19f468984d6e401ac7af789f846ed566251a4c9"
+  },
+  "geometry": {
+    "head_dim": 128,
+    "heads": 12,
+    "key_tiles": 148,
+    "key_tokens": 18720,
+    "layers": 30,
+    "phases": 5,
+    "query_tile_size": 128,
+    "query_tiles": 37,
+    "query_tokens": 4680,
+    "sparse_start_block0": 3,
+    "tail_tokens": 72
+  },
+  "kind": "median100_perquery_inference_results_v1",
+  "name": "lut85_median80_k90_iou70_n100",
+  "parameters": {
+    "calibration_prompt_count": 100,
+    "dynamic_target": 0.9,
+    "head_median_threshold": 0.8,
+    "iou_threshold_percent": 70,
+    "lut_target": 0.85
+  },
+  "provenance": {
+    "builder_source_sha256": "8e351bbc8e0076f9d87a5da20b5b08420204924ac97871822c2ed9f62ed93059",
+    "exporter_source_sha256": "def1cfb05d493e4eec91a7c62c98a41a480c2ffb46a2f2af6f7d0ebdc956f91a",
+    "original_budget_sha256": "2291d6b63065247c88b50b70c8bbbf4220933ebfa9fdc6a05a0cd962528fae3d",
+    "original_offline_complete_sha256": "f3d0cfbbfa3fe6be6cafe41e8dfe7e5aa24db0c35293c6fe96df3e49910d09fc",
+    "prepared_manifest_sha256": "f65e068c3b9e8819f6f8b11edf5dca867f3aad0eaedd6ca07fc158122edfa899",
+    "reuse_manifest_sha256": "699656ec681ce989067b283185694a5570a26d275cd6fdce28b8b1a2f09069ec",
+    "reused_budgets": true,
+    "reused_mass": true,
+    "sample_indices0": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "selector": "Exact inference pooled-QK ordering; no mass-based reordering",
+    "source_manifest_sha256": "0658607b6e5d2e986fb118d1ecde0d54596a97d73e8e355342d83b91217d226f",
+    "teacher": "native_dense_all_five_phases"
+  },
+  "schema_version": 1,
+  "scope": "Offline calibrated final assets; new-bundle GPU inference validation remains separate",
+  "statistics": {
+    "boundary_partial_tile_remains_counted": true,
+    "dense_prefix_virtual_tiles": 14785200,
+    "dense_reference_full_video_virtual_tiles": 379486800,
+    "dynamic_heads_by_phase": [
+      251,
+      221,
+      212,
+      200,
+      181
+    ],
+    "dynamic_tiles_by_phase": [
+      603897,
+      501364,
+      465257,
+      429114,
+      370808
+    ],
+    "fixed_heads_by_phase": [
+      109,
+      139,
+      148,
+      160,
+      179
+    ],
+    "fixed_tiles_by_phase": [
+      198431,
+      222993,
+      232337,
+      235061,
+      229244
+    ],
+    "full_video_boundary_removed_token_pairs": 258130944,
+    "full_video_virtual_tiles": 143859922,
+    "iou_heads_by_phase": [
+      4,
+      13,
+      11,
+      12,
+      16
+    ],
+    "mixed_tiles_by_phase": [
+      802328,
+      724357,
+      697594,
+      664175,
+      600052
+    ],
+    "scope": "Virtual QK work proxy, not measured latency; no physical KV compression"
+  }
+}

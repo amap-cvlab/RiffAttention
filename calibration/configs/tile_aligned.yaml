@@ -1,0 +1,22 @@
+# Paths in this file are relative to this YAML; CLI paths are relative to the launch directory.
+model_root: ../../models        # Shared checkpoint directory at the repository root.
+output: ../results/{timestamp}
+seed: 0                         # Reset before each dense rollout. Draw noise for all 120 latent frames.
+
+# The default paths are prepared automatically from ../prompts/sources.json.
+# Use other paths to supply your own UTF-8 files with one prompt per line.
+prompts:
+  calibration:                  # P_cal: build L_q at the first full window, t₀ = 4.
+    prompt_file: ../prompts/cache/calibration_10.txt
+    prompt_limit: 10
+  profiling:                    # P_prof: assign TG/CG heads and determine κ_q.
+    prompt_file: ../prompts/cache/profiling_100.txt
+    prompt_limit: 100
+
+last_block: 40                  # T_prof = {4, ..., 40}, one-based chunks of three latent frames.
+method:
+  tau_cal: 0.90                 # τ_cal: target dense mass for the initial LUT.
+  tau_reuse: 0.80               # τ_reuse: median across prompts of worst-chunk LUT coverage.
+  tau_dyn: 0.90                 # τ_dyn: target mass for each content-guided query-tile budget κ_q.
+  tau_iou: 0.70                 # τ_iou: prune whole history tiles only for strict IoU > threshold.
+  dynamic_atol: 0.000002        # Numeric tolerance in the dynamic budget comparison.

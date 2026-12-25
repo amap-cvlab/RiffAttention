@@ -1,0 +1,22 @@
+# Shared inference and calibration environment: H100, Linux x86_64, CPython 3.10, CUDA Toolkit 12.8.
+# Install the cu128 PyTorch wheels and build tools first (README, section 2).
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+triton==3.4.0
+# Official FlashAttention v2.7.4, including its pinned CUTLASS submodule.
+flash-attn @ git+https://github.com/Dao-AILab/flash-attention.git@979702c87a8713a8e0a5e9fee122b90d2ef13be5
+
+# Model loading, LoRA and text encoding.
+diffusers==0.31.0
+transformers==5.20.2
+tokenizers==0.23.3
+peft==0.21.2
+ftfy==6.3.1
+regex==2026.9.29
+
+# Tensor operations, inference YAML and MP4 output.
+numpy==1.26.4
+einops==0.8.1
+omegaconf==2.4.0
+PyYAML==6.0.4
+av==13.1.0

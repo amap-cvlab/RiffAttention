@@ -1,0 +1,21 @@
+{
+  "default": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "lut90_median80_k90_iou70_n100": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "lut_prompts_100": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_100__profiling_prompts_100",
+  "lut_prompts_200": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_200__profiling_prompts_100",
+  "tau_cal_0.75": "tau_cal_0.75__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_cal_0.80": "tau_cal_0.80__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_cal_0.85": "tau_cal_0.85__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_cal_0.95": "tau_cal_0.95__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_dyn_0.80": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.80__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_dyn_0.85": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.85__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_dyn_0.95": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.95__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_iou_0.50": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.50__lut_prompts_10__profiling_prompts_100",
+  "tau_iou_0.60": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.60__lut_prompts_10__profiling_prompts_100",
+  "tau_iou_0.80": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.80__lut_prompts_10__profiling_prompts_100",
+  "tau_iou_0.90": "tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.90__lut_prompts_10__profiling_prompts_100",
+  "tau_reuse_0.70": "tau_cal_0.90__tau_reuse_0.70__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_reuse_0.75": "tau_cal_0.90__tau_reuse_0.75__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_reuse_0.85": "tau_cal_0.90__tau_reuse_0.85__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100",
+  "tau_reuse_0.90": "tau_cal_0.90__tau_reuse_0.90__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100"
+}

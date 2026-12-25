@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+models/
+results/
+*.mp4
+!/assets/longlive-dense-vs-riffattention.mp4
+.DS_Store
+/prompts/MovieGenVideoBench_extended.txt
+/prompts/MovieGenVideoBench_extended.txt.download
+/prompts/.moviegen-*/
