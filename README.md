@@ -6,30 +6,30 @@
   <sup>*</sup>Equal contribution.
 </p>
 
-<video controls playsinline preload="metadata" width="100%" aria-label="LongLive Dense Attention (left) and RiffAttention (right) on four prompts">
-  <source src="assets/longlive-dense-vs-riffattention.mp4" type="video/mp4">
-  <img src="assets/longlive-dense-vs-riffattention.webp" alt="LongLive Dense Attention (left) and RiffAttention (right) on four prompts">
-</video>
+<p align="center">
+  <a name="paper"><img src="https://img.shields.io/static/v1?label=Paper&amp;message=arXiv&amp;color=5B6F9A&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv (coming soon)" title="arXiv link coming soon"></a><br>
+  <a href="#overview">Overview</a> · <a href="#set-up-the-h100-environment">Setup</a> · <a href="#run-inference">Inference</a> · <a href="#run-offline-calibration">Calibration</a>
+</p>
 
-<p align="center"><em>30-second LongLive 1.3B generations with dense attention (left) and RiffAttention (right). In the paper’s H100 benchmark, RiffAttention speeds up diffusion by 1.74×.</em> <a href="assets/longlive-dense-vs-riffattention.mp4">View comparison (MP4)</a></p>
+https://github.com/user-attachments/assets/6fff8f10-3961-4504-a7d9-c4a86723243b
+
+<p align="center"><em>LongLive 1.3B videos for four prompts. Each pair compares dense attention (left) with RiffAttention (right).</em> <a href="https://github.com/amap-cvlab/RiffAttention/raw/refs/heads/main/assets/longlive-dense-vs-riffattention.mp4">Download original MP4 (23.1 MB)</a></p>
 
 ## Overview
 
-This repository is the official implementation of **RiffAttention**, the sparse attention method introduced in *Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion*.
+**RiffAttention** accelerates autoregressive video diffusion with training-free sparse attention. Offline calibration identifies heads with stable attention patterns across long rollouts. These heads reuse precomputed tile selections, while the remaining heads select tiles online.
 
-- We introduce a training-free sparse attention strategy that accelerates long rollouts in autoregressive video models such as LongLive.
-- It moves reusable tile selections offline and reserves online selection for heads whose attended regions change during a rollout.
-- Compared with full attention on a single NVIDIA H100, our method achieves a **1.74× diffusion speedup** for 30-second LongLive videos (37.44 diffusion FPS, 20.10 end-to-end FPS) and **1.52×** for 5-second [Self Forcing](https://arxiv.org/abs/2506.08009) videos (35.82 diffusion FPS, 19.51 end-to-end FPS).
+For 30-second LongLive 1.3B videos on a single NVIDIA H100, RiffAttention achieves a **1.74× diffusion speedup** over dense attention (37.44 diffusion FPS, 20.10 end-to-end FPS).
 
 [![Offline calibration and online tile selection for template-guided and content-guided attention heads](assets/riffattention-overview-preview.png)](assets/riffattention-overview.svg)
 
-<p align="center"><em>Template-guided heads reuse tile selections from calibration. Content-guided heads rank tiles online within their calibrated per-query budgets.</em></p>
+<p align="center"><em>For query tile q<sub>2</sub>, the template-guided head reuses two fixed tile positions. The content-guided head selects four tiles per chunk, and their positions can change.</em></p>
 
 ## Set up the H100 environment
 
-We recommend an NVIDIA H100 with Linux x86_64, Python 3.10, CUDA Toolkit 12.8, and the cu128 builds of PyTorch 2.8.0 and torchvision 0.23.0. The build uses `nvcc`, a C++ compiler, Git, and Python build tools. [Pinned dependencies](requirements.txt)
+We recommend a single NVIDIA H100 with Linux x86_64, Python 3.10, and CUDA Toolkit 12.8. Make sure `nvcc`, a C++ compiler, Git, and Conda are available.
 
-From the repository root, create one Conda environment for both inference and calibration. Install PyTorch before building FlashAttention.
+Run all commands from the repository root. Inference and calibration share one environment. Install PyTorch before building FlashAttention from the [pinned dependencies](requirements.txt).
 
 ```bash
 conda create -n riffattention python=3.10 pip -y
@@ -42,7 +42,7 @@ python -m pip install --no-build-isolation -r requirements.txt
 
 ## Download the model weights
 
-From the repository root, run both commands once to download the [model files](configs/model_files.json) for inference and calibration.
+Download both sets of [model files](configs/model_files.json) once for inference and calibration.
 
 ```bash
 hf download Efficient-Large-Model/LongLive-1.3B \
@@ -60,21 +60,27 @@ hf download Wan-AI/Wan2.1-T2V-1.3B \
 
 ## Run inference
 
-From the repository root, run the paper's 20 timing prompts on LongLive with 120 latent frames, seed 0, and diffusion-loop timing.
+Generate one video with the [default LongLive configuration](configs/longlive.yaml). The bundled preset lets you skip offline calibration.
+
+```bash
+python generate.py --config configs/longlive.yaml --prompt-limit 1
+```
+
+To time the diffusion loop on the paper's 20 prompts, keep the default settings (120 latent frames, seed 0) and increase the prompt limit.
 
 ```bash
 python generate.py --config configs/longlive.yaml --prompt-limit 20
 ```
 
-On first use, inference downloads Self-Forcing's expanded Movie Gen Video Bench list and verifies its SHA-256 checksum. Later runs reuse the local file at `prompts/MovieGenVideoBench_extended.txt`. [Prompt source and license](prompts/README.md)
+The first benchmark run downloads the [expanded Movie Gen Video Bench prompts](prompts/README.md), verifies the SHA-256 checksum, and caches the file at `prompts/MovieGenVideoBench_extended.txt`. Omit `--prompt-limit` to run all 1,003 prompts, or pass `--prompt "Your prompt"` to use your own text.
 
-Omit `--prompt-limit` to run all 1,003 prompts, or use `--prompt-limit 1` for a single video. Each run warms up twice on the first prompt, then writes one MP4 per prompt to `results/YYYYMMDD_HHMMSS/` and prints its timing. [Inference configuration](configs/longlive.yaml)
+Each run warms up twice on the first prompt, then saves one MP4 per prompt to `results/YYYYMMDD_HHMMSS/` and prints the timing in milliseconds.
 
 <a id="5-switch-calibration-presets-and-timing-modes"></a>
 
 ## Switch calibration presets and timing modes
 
-Set `asset_preset` in `configs/longlive.yaml` to the name of one of the 18 preset directories. Each name records four thresholds and two offline prompt counts. The main experiment uses 10 prompts to build its lookup table and 100 separate prompts to classify heads and set their budgets. [All preset names](sparse_attn/data/presets.json) · [Parameter definitions](sparse_attn/data/README.md)
+Choose one of [18 presets](sparse_attn/data/presets.json) with `--asset-preset` or set `asset_preset` in [the config](configs/longlive.yaml). The default preset uses 10 prompts to build the lookup table and 100 others to classify heads and set tile budgets. [Preset parameters](sparse_attn/data/README.md)
 
 ```yaml
 asset_preset: tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.90__tau_iou_0.70__lut_prompts_10__profiling_prompts_100
@@ -84,26 +90,24 @@ profile: diffusion
 | `profile` | What the timer covers |
 | --- | --- |
 | `diffusion` (default) | The diffusion loop, including online tile selection and the final KV-cache update. |
-| `e2e` | Model inference from text encoding through VAE decoding and output normalization. Model loading and MP4 encoding and writing fall outside the timed interval. |
-| `detailed` | Per-stage, per-chunk, and per-component timings and call counts. Use this mode to locate bottlenecks. |
+| `e2e` | Text encoding through VAE decoding and output normalization. Excludes model loading and MP4 encoding and writing. |
+| `detailed` | Timings and call counts by stage, chunk, layer, and component. |
 
-To measure end-to-end time on the same 20 inference prompts with the dynamic-head budget target lowered to 0.85, override both settings on the command line.
+To measure end-to-end inference on the same 20 prompts, change only the timing mode.
 
 ```bash
-python generate.py --config configs/longlive.yaml --prompt-limit 20 \
-  --asset-preset tau_cal_0.90__tau_reuse_0.80__tau_dyn_0.85__tau_iou_0.70__lut_prompts_10__profiling_prompts_100 \
-  --profile e2e
+python generate.py --config configs/longlive.yaml --prompt-limit 20 --profile e2e
 ```
 
 ## Run offline calibration
 
-Run [calibration](calibration/README.md) on one GPU using the same environment and model weights as inference.
+To build a custom preset, run [offline calibration](calibration/README.md) on one GPU with the same environment and weights. The public configuration replaces six of the paper's ten lookup-table prompts, so the resulting preset may differ from the bundled one.
 
 ```bash
 python calibration/calibrate.py --config calibration/configs/tile_aligned.yaml
 ```
 
-For inference, pass the `bundle/` path printed by the calibration command to `--asset-dir`.
+Pass the printed `bundle/` path to `--asset-dir`, replacing the timestamp below.
 
 ```bash
 python generate.py --config configs/longlive.yaml \
@@ -112,8 +116,9 @@ python generate.py --config configs/longlive.yaml \
 
 ## Acknowledgments
 
-We thank the teams behind [LongLive](https://github.com/NVlabs/LongLive), [Self-Forcing](https://github.com/guandeh17/Self-Forcing), and [Wan2.1](https://github.com/Wan-Video/Wan2.1) for sharing their video generation code.
-We also thank [FlashAttention-2](https://github.com/Dao-AILab/flash-attention/tree/v2.7.4) for dense attention, [SLA](https://github.com/thu-ml/SLA#citation) ([paper](https://arxiv.org/abs/2509.24006)) for the online softmax in our sparse kernel, and [Forcing-KV](https://github.com/zju-jiyicheng/Forcing-KV) and [Dummy Forcing](https://github.com/csguoh/DummyForcing) for their work on [Triton 3D RoPE](THIRD_PARTY_NOTICES.md#triton-3d-rope).
+We thank the teams behind [LongLive](https://github.com/NVlabs/LongLive), [Self-Forcing](https://github.com/guandeh17/Self-Forcing), and [Wan2.1](https://github.com/Wan-Video/Wan2.1) for sharing their code.
+
+We use [FlashAttention-2](https://github.com/Dao-AILab/flash-attention/tree/v2.7.4) for dense attention and adapt the online softmax from [SLA](https://github.com/thu-ml/SLA#citation) ([paper](https://arxiv.org/abs/2509.24006)) for our sparse kernel. Our [Triton 3D RoPE](THIRD_PARTY_NOTICES.md#triton-3d-rope) builds on [Forcing-KV](https://github.com/zju-jiyicheng/Forcing-KV) and [Dummy Forcing](https://github.com/csguoh/DummyForcing).
 
 ## License
 
