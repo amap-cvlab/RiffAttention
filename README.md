@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a name="paper"><img src="https://img.shields.io/static/v1?label=Paper&amp;message=arXiv&amp;color=5B6F9A&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv (coming soon)" title="arXiv link coming soon"></a><br>
+  <a name="paper" href="https://arxiv.org/abs/2612.46189"><img src="https://img.shields.io/static/v1?label=Paper&amp;message=arXiv&amp;color=5B6F9A&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv" title="arXiv:2612.46189"></a><br>
   <a href="#overview">Overview</a> · <a href="#set-up-the-h100-environment">Setup</a> · <a href="#run-inference">Inference</a> · <a href="#run-offline-calibration">Calibration</a>
 </p>
 
